@@ -51,7 +51,7 @@ export default function SocialLinks({ }: SocialLinksProps) {
           rel="noopener noreferrer"
           aria-label={item.name}
           title={item.name}
-          className={`group relative p-2.5 xs:p-3 min-w-[42px] min-h-[42px] xs:min-w-[46px] xs:min-h-[46px] flex items-center justify-center rounded-xl bg-white/[0.04] border border-white/10 hover:border-transparent transition-all duration-300 hover:scale-110 active:scale-95 backdrop-blur-md ${item.hoverBg}`}
+          className={`group relative p-2.5 xs:p-3 min-w-[42px] min-h-[42px] xs:min-w-[46px] xs:min-h-[46px] flex items-center justify-center rounded-xl bg-[#161616]/90 border border-white/10 hover:border-transparent transition-all duration-200 hover:scale-110 active:scale-95 ${item.hoverBg}`}
         >
           {renderIcon(item.id)}
           <span className="sr-only">{item.name}</span>

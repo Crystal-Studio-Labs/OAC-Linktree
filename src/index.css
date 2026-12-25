@@ -153,22 +153,21 @@
   background: #F3B334;
 }
 
-/* Christmas & New Year decorative animations */
+/* Christmas & New Year decorative animations (compositor-only: opacity & transform) */
 @keyframes fairyTwinkle {
   0%, 100% {
-    opacity: 0.95;
-    filter: brightness(1.15);
+    opacity: 1;
     transform: scale(1);
   }
   50% {
-    opacity: 0.48;
-    filter: brightness(0.75);
-    transform: scale(0.9);
+    opacity: 0.4;
+    transform: scale(0.88);
   }
 }
 
 .fairy-bulb {
   animation: fairyTwinkle 2.2s ease-in-out infinite;
+  will-change: opacity, transform;
 }
 
 @keyframes ornamentSway {
@@ -182,6 +181,7 @@
 
 .ornament-sway {
   animation: ornamentSway 4.2s ease-in-out infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {

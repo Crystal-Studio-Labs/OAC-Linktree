@@ -76,12 +76,18 @@ export default function ProfileHero({ onOpenQR, onOpenShare }: ProfileHeroProps)
 
   return (
     <section className="relative pt-6 pb-2 text-center flex flex-col items-center">
-      {/* Dynamic Background Ambient Glow */}
-      <div className="absolute top-2 left-1/2 -translate-x-1/2 w-72 h-72 bg-[#D91515]/20 rounded-full blur-[70px] pointer-events-none animate-pulse-slow" />
-      <div className="absolute top-16 left-1/2 -translate-x-1/2 w-56 h-56 bg-[#F3B334]/15 rounded-full blur-[50px] pointer-events-none" />
+      {/* Zero-cost radial ambient glow */}
+      <div
+        className="absolute -top-6 left-1/2 -translate-x-1/2 w-80 h-80 pointer-events-none"
+        aria-hidden="true"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle, rgba(217,21,21,0.22) 0%, rgba(243,179,52,0.12) 40%, transparent 72%)',
+        }}
+      />
 
-      {/* Top Status Tag with Anime Pulse */}
-      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs text-gray-200 mb-6 backdrop-blur-md shadow-lg group hover:border-[#F3B334]/40 transition-colors">
+      {/* Top Status Tag */}
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#161616]/90 border border-white/10 text-xs text-gray-200 mb-6 shadow-lg group hover:border-[#F3B334]/40 transition-colors">
         <span className="font-semibold tracking-wider text-[10px] xs:text-[11px] text-gray-200">
           🎌 ODISHA'S LARGEST ANIME FAMILY
         </span>
@@ -90,14 +96,14 @@ export default function ProfileHero({ onOpenQR, onOpenShare }: ProfileHeroProps)
 
       {/* Avatar Container with Anime Energy Ki-Aura */}
       <div className="relative group mb-3 xs:mb-4">
-        {/* Outer Rotating Conic Aura Ring */}
-        <div className="absolute -inset-2.5 rounded-full anime-aura-border opacity-70 blur-md group-hover:opacity-100 group-hover:blur-lg transition-all duration-700 animate-spin-slow pointer-events-none" />
+        {/* Outer Rotating Conic Aura Ring (no animated Gaussian blur) */}
+        <div className="absolute -inset-2 rounded-full anime-aura-border opacity-55 group-hover:opacity-90 transition-opacity duration-500 animate-spin-slow pointer-events-none" />
 
         {/* Counter-rotating Dashed Energy Ring */}
         <div className="absolute -inset-1.5 rounded-full border border-dashed border-[#F3B334]/50 animate-spin-reverse pointer-events-none" />
 
-        {/* Pulsating Crimson Base Glow */}
-        <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-[#D91515] to-[#F3B334] opacity-80 blur-sm animate-pulse-slow pointer-events-none" />
+        {/* Pulsating Crimson Base Rim */}
+        <div className="absolute -inset-0.5 rounded-full bg-gradient-to-tr from-[#D91515] to-[#F3B334] opacity-75 pointer-events-none" />
 
         {/* Main Avatar Frame */}
         <div className="relative w-24 h-24 xs:w-28 xs:h-28 sm:w-32 sm:h-32 rounded-full bg-[#0C0C0C] p-1 border-2 border-white/30 overflow-hidden shadow-2xl flex items-center justify-center animate-float">

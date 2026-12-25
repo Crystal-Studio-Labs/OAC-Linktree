@@ -16,8 +16,12 @@ interface Snowflake {
   kind: 'orb' | 'crystal' | 'frost';
 }
 
+const COS_6 = Array.from({ length: 6 }, (_, i) => Math.cos((i * Math.PI) / 3));
+const SIN_6 = Array.from({ length: 6 }, (_, i) => Math.sin((i * Math.PI) / 3));
+
 /**
- * Full-viewport snow, Christmas & New Year sparkle VFX overlay with layered depth, 6-point crystals, and cursor breeze.
+ * Lightweight, GPU-friendly full-viewport snow & Christmas/New Year sparkle VFX overlay.
+ * Avoids per-frame shadowBlur, radial gradient allocations, and nested canvas save/restore.
  */
 export default function ParticleBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -25,43 +29,67 @@ export default function ParticleBackground() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let isVisible = !document.hidden;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
     let mouseX = -1000;
     let mouseY = -1000;
+    let pointerActive = false;
 
     const handleMouseMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+      pointerActive = true;
+    };
+
+    const handleMouseLeave = () => {
+      pointerActive = false;
     };
 
     const handleTouchMove = (e: TouchEvent) => {
       if (e.touches.length > 0) {
         mouseX = e.touches[0].clientX;
         mouseY = e.touches[0].clientY;
+        pointerActive = true;
       }
     };
 
+    const handleTouchEnd = () => {
+      pointerActive = false;
+    };
+
     const handleResize = () => {
-      if (!canvas) return;
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
     };
 
-    window.addEventListener('resize', handleResize);
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('touchmove', handleTouchMove);
+    const handleVisibilityChange = () => {
+      isVisible = !document.hidden;
+      if (isVisible && !animationFrameId) {
+        animationFrameId = requestAnimationFrame(render);
+      } else if (!isVisible && animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = 0;
+      }
+    };
+
+    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('mouseleave', handleMouseLeave, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    window.addEventListener('touchend', handleTouchEnd, { passive: true });
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     const flakes: Snowflake[] = [];
-    const flakeCount = Math.min(Math.max(Math.floor(width / 20), 36), 75);
+    const flakeCount = Math.min(Math.max(Math.floor(width / 32), 26), 46);
 
     const colors = [
       'rgba(255, 255, 255, ',  // Crisp Snow White
@@ -74,22 +102,22 @@ export default function ParticleBackground() {
 
     for (let i = 0; i < flakeCount; i++) {
       const rand = Math.random();
-      const kind: Snowflake['kind'] = rand > 0.72 ? 'crystal' : rand > 0.2 ? 'orb' : 'frost';
-      const depth = Math.random(); // 0 = far, 1 = near
-      const size = kind === 'crystal' ? 2.8 + depth * 2.6 : 1.2 + depth * 2.8;
+      const kind: Snowflake['kind'] = rand > 0.78 ? 'crystal' : rand > 0.25 ? 'orb' : 'frost';
+      const depth = Math.random();
+      const size = kind === 'crystal' ? 3.2 + depth * 2.4 : 1.5 + depth * 2.6;
 
       flakes.push({
         x: Math.random() * width,
         y: Math.random() * height,
         size,
-        speedX: (Math.random() - 0.5) * 0.25,
-        speedY: 0.45 + depth * 1.15,
-        opacity: 0.25 + depth * 0.55,
+        speedX: (Math.random() - 0.5) * 0.22,
+        speedY: 0.4 + depth * 1.0,
+        opacity: 0.28 + depth * 0.5,
         color: colors[Math.floor(Math.random() * colors.length)],
-        rotation: Math.random() * 360,
-        rotationSpeed: (Math.random() - 0.5) * 0.6,
-        swaySpeed: 0.008 + Math.random() * 0.015,
-        swayAmp: 0.25 + Math.random() * 0.55,
+        rotation: Math.random() * Math.PI * 2,
+        rotationSpeed: (Math.random() - 0.5) * 0.012,
+        swaySpeed: 0.008 + Math.random() * 0.014,
+        swayAmp: 0.22 + Math.random() * 0.45,
         swayOffset: Math.random() * 100,
         kind,
       });
@@ -97,103 +125,102 @@ export default function ParticleBackground() {
 
     let tick = 0;
 
-    const drawCrystal = (r: number, color: string, opacity: number) => {
-      ctx.strokeStyle = `${color}${opacity})`;
-      ctx.lineWidth = 0.9;
-      ctx.lineCap = 'round';
-
-      for (let arm = 0; arm < 6; arm++) {
-        ctx.save();
-        ctx.rotate((arm * Math.PI) / 3);
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, -r);
-        // Tiny crystalline side-branches
-        ctx.moveTo(0, -r * 0.55);
-        ctx.lineTo(-r * 0.28, -r * 0.78);
-        ctx.moveTo(0, -r * 0.55);
-        ctx.lineTo(r * 0.28, -r * 0.78);
-        ctx.stroke();
-        ctx.restore();
-      }
-    };
-
     const render = () => {
+      if (!isVisible) {
+        animationFrameId = 0;
+        return;
+      }
+
       ctx.clearRect(0, 0, width, height);
       tick += 1;
 
-      flakes.forEach((f) => {
-        const sway = Math.sin(tick * f.swaySpeed + f.swayOffset) * f.swayAmp;
-        f.x += f.speedX + sway;
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.x += f.speedX + Math.sin(tick * f.swaySpeed + f.swayOffset) * f.swayAmp;
         f.y += f.speedY;
         f.rotation += f.rotationSpeed;
 
-        // Interactive cursor breeze
-        const dx = f.x - mouseX;
-        const dy = f.y - mouseY;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 110 && dist > 0) {
-          const force = (110 - dist) / 110;
-          f.x += (dx / dist) * force * 1.8;
-          f.y += (dy / dist) * force * 1.2;
+        if (pointerActive) {
+          const dx = f.x - mouseX;
+          const dy = f.y - mouseY;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 12100 && distSq > 1) {
+            const dist = Math.sqrt(distSq);
+            const force = (110 - dist) / 110;
+            f.x += (dx / dist) * force * 1.6;
+            f.y += (dy / dist) * force * 1.0;
+          }
         }
 
-        // Wrap around viewport
         if (f.y > height + 16) {
           f.y = -16;
           f.x = Math.random() * width;
+        } else if (f.x < -20) {
+          f.x = width + 20;
+        } else if (f.x > width + 20) {
+          f.x = -20;
         }
-        if (f.x < -20) f.x = width + 20;
-        if (f.x > width + 20) f.x = -20;
-
-        ctx.save();
-        ctx.translate(f.x, f.y);
 
         if (f.kind === 'crystal') {
-          ctx.rotate((f.rotation * Math.PI) / 180);
-          drawCrystal(f.size, f.color, f.opacity);
-        } else if (f.kind === 'orb') {
-          const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, f.size);
-          grad.addColorStop(0, `${f.color}${f.opacity})`);
-          grad.addColorStop(0.55, `${f.color}${f.opacity * 0.5})`);
-          grad.addColorStop(1, `${f.color}0)`);
-          ctx.fillStyle = grad;
+          const r = f.size;
+          const cosR = Math.cos(f.rotation);
+          const sinR = Math.sin(f.rotation);
+          ctx.strokeStyle = `${f.color}${f.opacity})`;
+          ctx.lineWidth = 0.9;
+          ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.arc(0, 0, f.size, 0, Math.PI * 2);
+          for (let arm = 0; arm < 6; arm++) {
+            const ax = COS_6[arm] * cosR - SIN_6[arm] * sinR;
+            const ay = COS_6[arm] * sinR + SIN_6[arm] * cosR;
+            ctx.moveTo(f.x, f.y);
+            ctx.lineTo(f.x + ax * r, f.y + ay * r);
+          }
+          ctx.stroke();
+        } else if (f.kind === 'orb') {
+          // Soft double-circle halo (zero per-frame gradient allocation)
+          ctx.fillStyle = `${f.color}${f.opacity * 0.25})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.size * 1.45, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = `${f.color}${f.opacity * 0.85})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.size * 0.55, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          ctx.fillStyle = `${f.color}${f.opacity})`;
-          ctx.shadowColor = f.color.includes('243')
-            ? '#F3B334'
-            : f.color.includes('217')
-              ? '#D91515'
-              : '#FFFFFF';
-          ctx.shadowBlur = 6;
+          // Crisp twinkling frost dot (zero shadowBlur)
+          ctx.fillStyle = `${f.color}${f.opacity * 0.28})`;
           ctx.beginPath();
-          ctx.arc(0, 0, f.size * 0.55, 0, Math.PI * 2);
+          ctx.arc(f.x, f.y, f.size * 1.35, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = `${f.color}${f.opacity})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.size * 0.5, 0, Math.PI * 2);
           ctx.fill();
         }
-
-        ctx.restore();
-      });
+      }
 
       animationFrameId = requestAnimationFrame(render);
     };
 
-    render();
+    animationFrameId = requestAnimationFrame(render);
 
     return () => {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseleave', handleMouseLeave);
       window.removeEventListener('touchmove', handleTouchMove);
-      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('touchend', handleTouchEnd);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-30 opacity-90 transition-opacity duration-700"
+      className="fixed inset-0 pointer-events-none z-30 opacity-90"
       aria-hidden="true"
     />
   );

@@ -62,7 +62,7 @@ export default function SnowDrift({ variant = 'left', className = '' }: SnowDrif
           opacity: accumulated ? 0.95 : 0.25,
           transition: `transform ${config.durationMs}ms ease-out, opacity 5000ms ease-in`,
         }}
-        className={`pointer-events-none select-none absolute -top-1.5 h-3 drop-shadow-[0_2px_4px_rgba(219,234,254,0.35)] ${className}`}
+        className={`pointer-events-none select-none absolute -top-1.5 h-3 ${className}`}
       >
         <path
           d="M4 12 C12 2, 28 1, 42 7 C56 1, 76 0, 92 6 C106 2, 122 3, 134 11 C118 13, 98 10, 80 12 C56 14, 28 11, 4 12 Z"
@@ -91,7 +91,7 @@ export default function SnowDrift({ variant = 'left', className = '' }: SnowDrif
         opacity: accumulated ? 0.92 : 0.2,
         transition: `transform ${config.durationMs}ms ease-out, opacity 5500ms ease-in`,
       }}
-      className={`pointer-events-none select-none absolute -top-2 h-3.5 drop-shadow-[0_2px_6px_rgba(219,234,254,0.3)] ${className}`}
+      className={`pointer-events-none select-none absolute -top-2 h-3.5 ${className}`}
     >
       <path d={config.path} fill={`url(#${gradId})`} />
       <defs>

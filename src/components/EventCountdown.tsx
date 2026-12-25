@@ -101,7 +101,7 @@ export default function EventCountdown() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={activeEvent.ariaLabel}
-        className="group w-full mb-3 p-3 xs:p-3.5 rounded-2xl border backdrop-blur-md transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 cursor-pointer bg-gradient-to-r from-[#D91515]/20 via-[#F3B334]/15 to-[#D91515]/20 border-[#F3B334]/40 hover:border-[#F3B334] shadow-glow-gold"
+        className="group w-full mb-3 p-3 xs:p-3.5 rounded-2xl border transition-transform duration-300 hover:scale-[1.01] active:scale-[0.99] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 cursor-pointer bg-gradient-to-r from-[#240b0b]/95 via-[#1c160c]/95 to-[#240b0b]/95 border-[#F3B334]/40 hover:border-[#F3B334] shadow-glow-gold"
       title={activeEvent.ariaLabel}
     >
       {/* Left: Badge & Title */}

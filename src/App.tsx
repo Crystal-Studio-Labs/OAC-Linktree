@@ -79,9 +79,14 @@ export default function App() {
           <div className="absolute inset-0 noise-texture opacity-[0.035]" />
         </div>
 
-        <div className="fixed top-1/4 -left-20 w-80 h-80 bg-[#D91515]/15 rounded-full blur-[110px] pointer-events-none animate-pulse-slow" />
-        <div className="fixed bottom-1/4 -right-20 w-96 h-96 bg-[#F3B334]/15 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" />
-        <div className="fixed -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-gradient-to-b from-[#D91515]/20 via-[#F3B334]/15 to-transparent blur-[90px] pointer-events-none" />
+        <div
+          className="fixed inset-0 pointer-events-none z-0"
+          aria-hidden="true"
+          style={{
+            backgroundImage:
+              'radial-gradient(ellipse 650px 380px at 50% -40px, rgba(217,21,21,0.18), rgba(243,179,52,0.12) 45%, transparent 72%), radial-gradient(circle 340px at -10% 35%, rgba(217,21,21,0.14), transparent 70%), radial-gradient(circle 380px at 105% 75%, rgba(243,179,52,0.13), transparent 70%)',
+          }}
+        />
 
         <ParticleBackground />
         <ChristmasDecor />
@@ -141,10 +146,16 @@ export default function App() {
   if (showComingSoon) {
     return (
       <div className="min-h-screen min-h-[100dvh] bg-[#0C0C0C] flex flex-col items-center justify-center text-center p-4 xs:p-6 text-white relative overflow-hidden">
-        <div className="fixed top-1/4 -left-20 w-80 h-80 bg-[#D91515]/15 rounded-full blur-[110px] pointer-events-none animate-pulse-slow" />
-        <div className="fixed bottom-1/4 -right-20 w-96 h-96 bg-[#F3B334]/15 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" />
+        <div
+          className="fixed inset-0 pointer-events-none"
+          aria-hidden="true"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle 320px at -5% 30%, rgba(217,21,21,0.15), transparent 70%), radial-gradient(circle 360px at 105% 75%, rgba(243,179,52,0.15), transparent 70%)',
+          }}
+        />
 
-        <div className="relative z-10 max-w-md w-full p-6 sm:p-8 rounded-3xl bg-white/[0.03] border border-[#F3B334]/30 backdrop-blur-md shadow-[0_0_40px_rgba(243,179,52,0.15)]">
+        <div className="relative z-10 max-w-md w-full p-6 sm:p-8 rounded-3xl bg-[#121212]/95 border border-[#F3B334]/30 shadow-[0_0_40px_rgba(243,179,52,0.12)]">
           <div className="w-16 h-16 mx-auto rounded-2xl bg-[#D91515]/20 border border-[#D91515]/40 flex items-center justify-center mb-5 shadow-[0_0_20px_rgba(217,21,21,0.25)]">
             <Camera className="w-8 h-8 text-[#F3B334]" />
           </div>
@@ -206,10 +217,15 @@ export default function App() {
         <div className="absolute inset-0 noise-texture opacity-[0.035]" />
       </div>
 
-      {/* Floating decorative ambient light elements — Christmas & New Year Crimson/Gold Edition */}
-      <div className="fixed top-1/4 -left-20 w-80 h-80 bg-[#D91515]/15 rounded-full blur-[110px] pointer-events-none animate-pulse-slow" />
-      <div className="fixed bottom-1/4 -right-20 w-96 h-96 bg-[#F3B334]/15 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" />
-      <div className="fixed -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-gradient-to-b from-[#D91515]/20 via-[#F3B334]/15 to-transparent blur-[90px] pointer-events-none" />
+      {/* Zero-cost CSS radial-gradient ambient glows (replaces GPU-heavy blur-[110px]) */}
+      <div
+        className="fixed inset-0 pointer-events-none z-0"
+        aria-hidden="true"
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse 650px 380px at 50% -40px, rgba(217,21,21,0.18), rgba(243,179,52,0.12) 45%, transparent 72%), radial-gradient(circle 340px at -10% 35%, rgba(217,21,21,0.14), transparent 70%), radial-gradient(circle 380px at 105% 75%, rgba(243,179,52,0.13), transparent 70%)',
+        }}
+      />
 
       {/* Layered Snow & Holiday Sparkles Particle Background (Always Active) */}
       <ParticleBackground />

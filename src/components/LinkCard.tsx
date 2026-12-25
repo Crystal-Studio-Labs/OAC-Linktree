@@ -109,10 +109,10 @@ export default function LinkCard({ link, index }: LinkCardProps) {
         {/* Animated Gradient Border with Pulsing Holiday Crimson & Gold Glow */}
         <SnowDrift variant={index % 2 === 0 ? 'left' : 'right'} />
         <div
-          className={`absolute -inset-0.5 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#D91515] via-[#F3B334] to-[#D91515] transition duration-500 ${
+          className={`absolute -inset-[1px] rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#D91515] via-[#F3B334] to-[#D91515] transition-opacity duration-300 ${
             isExpanding
-              ? 'opacity-100 blur-md animate-pulse'
-              : 'opacity-80 blur-[3px] group-hover:opacity-100 group-hover:blur-md animate-pulse-slow'
+              ? 'opacity-100'
+              : 'opacity-80 group-hover:opacity-100'
           }`}
         />
 
@@ -136,7 +136,7 @@ export default function LinkCard({ link, index }: LinkCardProps) {
 
               {/* Top floating pill badge with radar ping animation */}
               <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 flex items-center gap-2">
-                <span className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider uppercase border shadow-lg backdrop-blur-md ${getBadgeClasses(link.badgeColor)}`}>
+                <span className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider uppercase border shadow-lg bg-black/70 ${getBadgeClasses(link.badgeColor)}`}>
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D91515] opacity-80" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D91515]" />
@@ -208,7 +208,7 @@ export default function LinkCard({ link, index }: LinkCardProps) {
       }`}
     >
       <div
-        className={`relative rounded-2xl border p-3 xs:p-3.5 sm:p-4 backdrop-blur-md transition-all flex items-center gap-3 sm:gap-4 overflow-hidden min-h-[72px] ${
+        className={`relative rounded-2xl border p-3 xs:p-3.5 sm:p-4 transition-colors flex items-center gap-3 sm:gap-4 overflow-hidden min-h-[72px] ${
           isExpanding
             ? 'bg-[#181818] border-[#F3B334]/60'
             : 'bg-[#121212]/95 group-hover:bg-[#151515]/95 border-white/10 group-hover:border-transparent'
@@ -226,6 +226,8 @@ export default function LinkCard({ link, index }: LinkCardProps) {
               <img
                 src={getAssetUrl(link.thumbnailUrl)}
                 alt={link.title}
+                loading="lazy"
+                decoding="async"
                 className={`w-full h-full object-cover transition-transform duration-500 ${
                   isExpanding ? 'scale-125' : 'group-hover:scale-110'
                 }`}
