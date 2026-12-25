@@ -1,15 +1,14 @@
-# CLAUDE CODE INSTRUCTIONS — OAC LINK HUB
-# Canonical Reference: /llms.txt
+# CLAUDE CODE INSTRUCTIONS — OAC × CSL LINK HUB
 
-Claude Code must strictly abide by the rules documented in [llms.txt](./llms.txt).
+This repository is an active **Odisha Anime Community (OAC) × Crystal Studio Labs (CSL)** collaborative project.
 
-## Core Boundaries & Developer Directives
+## Core Guidelines
 
-- **Primary Source File to Edit**: `src/data/links.ts`
-- **UI & Layout**: LOCKED. Do not redesign, restructure, or edit components (`App.tsx`, `LinkCard.tsx`, `ParticleBackground.tsx`), CSS (`index.css`), or Tailwind configs (`tailwind.config.js`).
-- **White-Label Policy**: Do NOT inject external agency or studio credits into the visible web UI or footer. UI footer must only show: `"Made with ❤️ by Odisha Anime Community"` and `"© 2020–2026 Odisha Anime Community. All rights reserved."` Engineering credits (`Crystal Studio Labs`) remain exclusively in repo source and governance files (`LICENSE`, `README.md`, `llms.txt`, etc.).
-- **URL Protocol Safety**: Only `https://`, `http://`, and `mailto:` links allowed in `src/data/links.ts`.
-- **Standalone Isolation**: Never modify or reference external directories or repositories.
-- **Verification Command**: Run `npm run build` after modifying link data. The build must exit with status 0.
+- **Source-of-Truth Precedence**: Edit `oac/Links/` first, verify with `node oac/scripts/publish-links.mjs`, and mirror to `OAC-Linktree/`.
+- **Primary Data File**: `src/data/links.ts` (`OFFICIAL_PROFILE`, `SOCIAL_LINKS`, `LINK_ITEMS`, `SUB_DIVISION_LINKS`).
+- **Organized Images**: Store assets under `public/images/brand/`, `public/images/chapters/`, or `public/images/events/`.
+- **Footer Attribution**: `"Made with ❤️ and ☕ by Odisha Anime Community and Crystal Studio Labs"` and `"© 2020–2026 Odisha Anime Community. All rights reserved."`.
+- **URL Safety**: Outbound URLs must start with `https://`, `http://`, or `mailto:` (internal hash routes: `#sub-divisions`, `#coming-soon`).
+- **Verification**: Run `npm run build` (must exit with code `0`) and keep `docs/assets/` free of stale hashed bundles.
 
-Refer to [llms.txt](./llms.txt) for the complete `LinkItem` schema, badge color palettes, and warp routing configuration.
+See [README.md](./README.md) and [AGENTS.md](./AGENTS.md) for full details.

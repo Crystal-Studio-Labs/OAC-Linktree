@@ -1,34 +1,27 @@
-# AGENT INSTRUCTIONS — OAC LINK HUB
-# Canonical Reference: /llms.txt
+# AGENT INSTRUCTIONS — OAC × CSL LINK HUB
 
-This repository is governed by the rules defined in [llms.txt](./llms.txt). All AI coding agents, autonomous agents, and assistants must adhere to the following strict boundaries:
+This repository is an ongoing collaboration between **Odisha Anime Community (OAC)** and **Crystal Studio Labs (CSL)**. All AI coding agents and assistants should follow these guidelines:
 
-## 🛑 Immutable Golden Rules
+## Core Boundaries
 
-1. **Architecture & Styling Lock**:
-   - Never alter the visual design, dark cyber-grid theme, Tailwind configuration (`tailwind.config.js`), CSS (`src/index.css`), animations (`ParticleBackground.tsx`), or component structure (`App.tsx`, `main.tsx`).
-   - The UI engineered by Crystal Studio Labs is finalized and performance-tuned.
+1. **Source-of-Truth Precedence**:
+   - `oac/Links/` is the primary source of truth. Apply link/hub updates in `oac/Links/` first, run `node oac/scripts/publish-links.mjs`, and mirror changes to `OAC-Linktree/`.
 
-2. **White-Label Front-End UI**:
-   - The user interface must NEVER display external developer, agency, or studio credits.
-   - Footer text must strictly remain:
-     - `"Made with ❤️ by Odisha Anime Community"`
-     - `"© 2020–2026 Odisha Anime Community. All rights reserved."`
-   - Engineering attribution (`Crystal Studio Labs`) and copyright belong solely in repository source files (`LICENSE`, `README.md`, `llms.txt`, `llm.txt`, `package.json`, `SECURITY.md`, `CONTRIBUTING.md`).
+2. **Permitted Scope**:
+   - Primary data file: `src/data/links.ts` (`OFFICIAL_PROFILE`, `SOCIAL_LINKS`, `LINK_ITEMS`, `SUB_DIVISION_LINKS`).
+   - Organized media assets:
+     - `public/images/brand/` — OAC & CSL logos, `og-preview.jpg`
+     - `public/images/chapters/` — `1024×1024` regional OAC Sub Divisions logos
+     - `public/images/events/` — Event banners and background artwork
+   - Avoid altering core layout architecture unless explicitly requested.
 
-3. **Permitted Scope**:
-   - Agents may ONLY modify `src/data/links.ts` (links, categories, badges, and social channels) and add image assets into `public/images/`.
+3. **Authorized Footer Attribution**:
+   - `"Made with ❤️ and ☕ by Odisha Anime Community and Crystal Studio Labs"`
+   - `"© 2020–2026 Odisha Anime Community. All rights reserved."`
 
 4. **URL Protocol Safety**:
-   - Every outbound URL must strictly start with `https://`, `http://`, or `mailto:`. Never accept or insert `javascript:`, `data:`, or unvetted pseudo-protocols.
+   - Every outbound URL must strictly use `https://`, `http://`, or `mailto:` (internal app routes use `#sub-divisions` or `#coming-soon`). Never insert `javascript:` or `data:` URIs.
 
-5. **Standalone Project Isolation**:
-   - Never reference or touch any external project or directory.
-
-6. **Mandatory Verification**:
-   - After any change, run `npm run build`. The build must exit with status code 0.
-
-7. **Primary Workspace & Update Precedence**:
-   - `oac/Links` is the PRIMARY source of truth. All future updates must be made in `oac/Links` first, verified with `node scripts/publish-links.mjs`, and then mirrored to `OAC-Linktree`.
-
-For full schemas, badge color standards, warp routing, and featured card options, read [llms.txt](./llms.txt).
+5. **Verification**:
+   - Run `npm run build` after changes; ensure TypeScript and Vite succeed with exit code `0`.
+   - Prune obsolete hashed bundles in `docs/assets/` when copying `dist/` to `docs/`.
