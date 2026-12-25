@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import ParticleBackground from './components/ParticleBackground';
+import ChristmasDecor from './components/ChristmasDecor';
 import ProfileHero from './components/ProfileHero';
 import SocialLinks from './components/SocialLinks';
 import EventCountdown from './components/EventCountdown';
@@ -83,8 +84,9 @@ export default function App() {
         <div className="fixed -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-gradient-to-b from-[#D91515]/20 via-[#F3B334]/15 to-transparent blur-[90px] pointer-events-none" />
 
         <ParticleBackground />
+        <ChristmasDecor />
 
-        <header className="relative z-10 w-full max-w-xl mx-auto px-3.5 sm:px-6 pt-3 sm:pt-4 flex items-center justify-between">
+        <header className="relative z-10 w-full max-w-xl mx-auto px-3.5 sm:px-6 pt-8 sm:pt-9 flex items-center justify-between">
           <button
             type="button"
             onClick={() => {
@@ -211,9 +213,10 @@ export default function App() {
 
       {/* Layered Snow & Holiday Sparkles Particle Background (Always Active) */}
       <ParticleBackground />
+      <ChristmasDecor />
 
       {/* Top Floating Header & Live Status */}
-      <header className="relative z-10 w-full max-w-xl mx-auto px-3.5 sm:px-6 pt-3 sm:pt-4 flex items-center justify-between">
+      <header className="relative z-10 w-full max-w-xl mx-auto px-3.5 sm:px-6 pt-8 sm:pt-9 flex items-center justify-between">
         <a
           href="https://joinoac.in"
           target="_blank"

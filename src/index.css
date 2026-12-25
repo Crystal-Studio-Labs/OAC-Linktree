@@ -152,3 +152,41 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #F3B334;
 }
+
+/* Christmas & New Year decorative animations */
+@keyframes fairyTwinkle {
+  0%, 100% {
+    opacity: 0.95;
+    filter: brightness(1.15);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.48;
+    filter: brightness(0.75);
+    transform: scale(0.9);
+  }
+}
+
+.fairy-bulb {
+  animation: fairyTwinkle 2.2s ease-in-out infinite;
+}
+
+@keyframes ornamentSway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.ornament-sway {
+  animation: ornamentSway 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fairy-bulb,
+  .ornament-sway {
+    animation: none;
+  }
+}
