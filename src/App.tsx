@@ -78,9 +78,9 @@ export default function App() {
           <div className="absolute inset-0 noise-texture opacity-[0.035]" />
         </div>
 
-        <div className="fixed top-1/4 -left-20 w-80 h-80 bg-[#10B981]/15 rounded-full blur-[110px] pointer-events-none animate-pulse-slow" />
-        <div className="fixed bottom-1/4 -right-20 w-96 h-96 bg-[#059669]/20 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" />
-        <div className="fixed -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-gradient-to-b from-[#10B981]/20 via-[#34D399]/10 to-transparent blur-[90px] pointer-events-none" />
+        <div className="fixed top-1/4 -left-20 w-80 h-80 bg-[#D91515]/15 rounded-full blur-[110px] pointer-events-none animate-pulse-slow" />
+        <div className="fixed bottom-1/4 -right-20 w-96 h-96 bg-[#F3B334]/15 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" />
+        <div className="fixed -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-gradient-to-b from-[#D91515]/20 via-[#F3B334]/15 to-transparent blur-[90px] pointer-events-none" />
 
         <ParticleBackground />
 
@@ -91,16 +91,16 @@ export default function App() {
               window.location.hash = '';
               setShowSubDivisions(false);
             }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-gray-200 hover:text-[#34D399] transition-all cursor-pointer min-h-[36px]"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-gray-200 hover:text-[#F3B334] transition-all cursor-pointer min-h-[36px]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Link Hub</span>
           </button>
 
-          <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.04] border border-[#10B981]/30 text-[10px] xs:text-[11px] font-mono text-[#34D399] shadow-sm">
+          <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.04] border border-[#F3B334]/30 text-[10px] xs:text-[11px] font-mono text-[#F3B334] shadow-sm">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#34D399]" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D91515] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F3B334]" />
             </span>
             <span>OAC SUB DIVISIONS</span>
           </div>
@@ -139,14 +139,14 @@ export default function App() {
   if (showComingSoon) {
     return (
       <div className="min-h-screen min-h-[100dvh] bg-[#0C0C0C] flex flex-col items-center justify-center text-center p-4 xs:p-6 text-white relative overflow-hidden">
-        <div className="fixed top-1/4 -left-20 w-80 h-80 bg-[#10B981]/15 rounded-full blur-[110px] pointer-events-none animate-pulse-slow" />
-        <div className="fixed bottom-1/4 -right-20 w-96 h-96 bg-[#059669]/20 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" />
+        <div className="fixed top-1/4 -left-20 w-80 h-80 bg-[#D91515]/15 rounded-full blur-[110px] pointer-events-none animate-pulse-slow" />
+        <div className="fixed bottom-1/4 -right-20 w-96 h-96 bg-[#F3B334]/15 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" />
 
-        <div className="relative z-10 max-w-md w-full p-6 sm:p-8 rounded-3xl bg-white/[0.03] border border-[#10B981]/30 backdrop-blur-md shadow-[0_0_40px_rgba(16,185,129,0.15)]">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-[#10B981]/20 border border-[#10B981]/40 flex items-center justify-center mb-5 shadow-[0_0_20px_rgba(16,185,129,0.25)]">
-            <Camera className="w-8 h-8 text-[#34D399]" />
+        <div className="relative z-10 max-w-md w-full p-6 sm:p-8 rounded-3xl bg-white/[0.03] border border-[#F3B334]/30 backdrop-blur-md shadow-[0_0_40px_rgba(243,179,52,0.15)]">
+          <div className="w-16 h-16 mx-auto rounded-2xl bg-[#D91515]/20 border border-[#D91515]/40 flex items-center justify-center mb-5 shadow-[0_0_20px_rgba(217,21,21,0.25)]">
+            <Camera className="w-8 h-8 text-[#F3B334]" />
           </div>
-          <span className="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 text-[11px] font-mono font-bold tracking-wider text-[#34D399] uppercase mb-3">
+          <span className="inline-block px-3 py-1 rounded-full bg-[#F3B334]/15 border border-[#F3B334]/30 text-[11px] font-mono font-bold tracking-wider text-[#F3B334] uppercase mb-3">
             ⏳ COMING SOON
           </span>
           <h1 className="font-display text-3xl sm:text-4xl text-white tracking-wide">
@@ -161,7 +161,7 @@ export default function App() {
               window.location.hash = '';
               setShowComingSoon(false);
             }}
-            className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10B981]/20 hover:bg-[#10B981]/30 border border-[#10B981]/40 text-sm font-semibold text-[#34D399] transition-all cursor-pointer"
+            className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D91515]/20 hover:bg-[#D91515]/30 border border-[#D91515]/40 text-sm font-semibold text-[#F3B334] transition-all cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Link Hub</span>
@@ -204,15 +204,12 @@ export default function App() {
         <div className="absolute inset-0 noise-texture opacity-[0.035]" />
       </div>
 
-      {/* Floating decorative ambient light elements (Dooms Day Theme — original crimson/gold preserved below) */}
-      {/* ORIGINAL: <div className="fixed top-1/4 -left-20 w-80 h-80 bg-[#D91515]/15 rounded-full blur-[110px] pointer-events-none animate-pulse-slow" /> */}
-      {/* ORIGINAL: <div className="fixed bottom-1/4 -right-20 w-96 h-96 bg-[#F3B334]/15 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" /> */}
-      {/* ORIGINAL: <div className="fixed -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-gradient-to-b from-[#D91515]/20 via-[#F3B334]/15 to-transparent blur-[90px] pointer-events-none" /> */}
-      <div className="fixed top-1/4 -left-20 w-80 h-80 bg-[#10B981]/15 rounded-full blur-[110px] pointer-events-none animate-pulse-slow" />
-      <div className="fixed bottom-1/4 -right-20 w-96 h-96 bg-[#059669]/20 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" />
-      <div className="fixed -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-gradient-to-b from-[#10B981]/20 via-[#34D399]/10 to-transparent blur-[90px] pointer-events-none" />
+      {/* Floating decorative ambient light elements — Christmas & New Year Crimson/Gold Edition */}
+      <div className="fixed top-1/4 -left-20 w-80 h-80 bg-[#D91515]/15 rounded-full blur-[110px] pointer-events-none animate-pulse-slow" />
+      <div className="fixed bottom-1/4 -right-20 w-96 h-96 bg-[#F3B334]/15 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" />
+      <div className="fixed -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[380px] bg-gradient-to-b from-[#D91515]/20 via-[#F3B334]/15 to-transparent blur-[90px] pointer-events-none" />
 
-      {/* Floating Sakura / Embers Particle Background (Always Active) */}
+      {/* Layered Snow & Holiday Sparkles Particle Background (Always Active) */}
       <ParticleBackground />
 
       {/* Top Floating Header & Live Status */}
@@ -235,13 +232,13 @@ export default function App() {
           </div>
         </a>
 
-        {/* Official Hub Live Badge (Holiday × Dooms Day Edition) */}
-        <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.04] border border-[#10B981]/30 text-[10px] xs:text-[11px] font-mono text-gray-200 shadow-sm">
+        {/* Official Hub Live Badge (Christmas & New Year 2027 Edition) */}
+        <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.04] border border-[#F3B334]/30 text-[10px] xs:text-[11px] font-mono text-gray-200 shadow-sm">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D91515] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#34D399]" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F3B334]" />
           </span>
-          <span>❄️ HOLIDAY × DOOMS DAY</span>
+          <span>🎄 CHRISTMAS &amp; 2027</span>
         </div>
       </header>
 
@@ -263,7 +260,7 @@ export default function App() {
           aria-label="Community Passes and Links"
           className="w-full space-y-3.5 mt-2"
         >
-          {/* Live Event Countdown Ticker (Dooms Day : Movie MeetUp) */}
+          {/* Live Event Countdown Ticker (New Year 2027) */}
           <EventCountdown />
 
           {LINK_ITEMS.map((link, index) => (

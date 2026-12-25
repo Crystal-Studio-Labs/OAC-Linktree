@@ -17,7 +17,7 @@ interface Snowflake {
 }
 
 /**
- * Full-viewport snow & Doomsday frost VFX overlay with layered depth, 6-point crystals, and cursor breeze.
+ * Full-viewport snow, Christmas & New Year sparkle VFX overlay with layered depth, 6-point crystals, and cursor breeze.
  */
 export default function ParticleBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -68,7 +68,8 @@ export default function ParticleBackground() {
       'rgba(255, 255, 255, ',  // Weighted extra white snow
       'rgba(226, 232, 240, ',  // Frost Silver
       'rgba(219, 234, 254, ',  // Ice Blue-White
-      'rgba(167, 243, 208, ',  // Doomsday Emerald Frost
+      'rgba(243, 179, 52, ',   // New Year Gold Sparkle
+      'rgba(217, 21, 21, ',    // Christmas Crimson Glint
     ];
 
     for (let i = 0; i < flakeCount; i++) {
@@ -162,7 +163,11 @@ export default function ParticleBackground() {
           ctx.fill();
         } else {
           ctx.fillStyle = `${f.color}${f.opacity})`;
-          ctx.shadowColor = f.color.includes('167') ? '#34D399' : '#FFFFFF';
+          ctx.shadowColor = f.color.includes('243')
+            ? '#F3B334'
+            : f.color.includes('217')
+              ? '#D91515'
+              : '#FFFFFF';
           ctx.shadowBlur = 6;
           ctx.beginPath();
           ctx.arc(0, 0, f.size * 0.55, 0, Math.PI * 2);

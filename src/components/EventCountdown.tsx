@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Flame, Camera } from 'lucide-react';
+import { Sparkles, PartyPopper } from 'lucide-react';
 
 interface EventSchedule {
   id: string;
@@ -15,19 +15,19 @@ interface EventSchedule {
 
 /**
  * Chronological event schedule:
- * Dooms Day : Movie MeetUp (Dec 17, 2026)
+ * New Year 2027 Countdown (Dec 25 – Jan 1, 2027)
  */
 const EVENT_SCHEDULE: EventSchedule[] = [
   {
-    id: 'dooms-day-2026',
-    badge: 'COUNTDOWN TO DOOMS DAY 🔥',
-    liveBadge: '🔥 DOOMS DAY IS LIVE NOW!',
-    title: 'Dooms Day : Movie Release',
-    liveTitle: 'Dooms Day : Movie Release • Out Today',
-    startDate: new Date('2026-12-17T00:00:00+05:30').getTime(),
-    endDate: new Date('2026-12-17T23:59:59+05:30').getTime(),
-    url: 'https://chat.whatsapp.com/GxI7YDj2DdB1THGRyJsmfc',
-    ariaLabel: 'Join WhatsApp Group for Dooms Day : Movie MeetUp',
+    id: 'new-year-2027',
+    badge: 'COUNTDOWN TO 2027 🎆',
+    liveBadge: '🎉 HAPPY NEW YEAR 2027!',
+    title: 'Christmas & New Year • OAC',
+    liveTitle: 'Welcome to 2027 • Odisha Anime Community',
+    startDate: new Date('2027-01-01T00:00:00+05:30').getTime(),
+    endDate: new Date('2027-01-01T23:59:59+05:30').getTime(),
+    url: 'https://joinoac.in',
+    ariaLabel: 'New Year 2027 Countdown — Visit Odisha Anime Community',
   },
 ];
 
@@ -95,30 +95,26 @@ export default function EventCountdown() {
 
   return (
     <>
-      {/* Dooms Day Theme — ORIGINAL: bg-gradient-to-r from-[#D91515]/20 via-[#F3B334]/15 to-[#D91515]/20 border-[#F3B334]/40 hover:border-[#F3B334] shadow-glow-gold */}
+      {/* Festive Christmas & New Year Theme */}
       <a
         href={activeEvent.url}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={activeEvent.ariaLabel}
-        className="group w-full mb-3 p-3 xs:p-3.5 rounded-2xl border backdrop-blur-md transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 cursor-pointer bg-gradient-to-r from-[#059669]/25 via-[#10B981]/15 to-[#059669]/25 border-[#10B981]/45 hover:border-[#34D399] shadow-[0_0_25px_rgba(16,185,129,0.2)]"
+        className="group w-full mb-3 p-3 xs:p-3.5 rounded-2xl border backdrop-blur-md transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 cursor-pointer bg-gradient-to-r from-[#D91515]/20 via-[#F3B334]/15 to-[#D91515]/20 border-[#F3B334]/40 hover:border-[#F3B334] shadow-glow-gold"
       title={activeEvent.ariaLabel}
     >
       {/* Left: Badge & Title */}
       <div className="flex items-center gap-2.5">
-        {/* ORIGINAL: bg-[#D91515]/30 border border-[#D91515]/50 shadow-glow-red */}
-        <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform bg-[#10B981]/25 border border-[#10B981]/50 shadow-[0_0_15px_rgba(16,185,129,0.35)]">
-          {/* ORIGINAL: text-[#F3B334] */}
-          <Flame className="w-4 h-4 text-[#34D399] animate-pulse" />
+        <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform bg-[#D91515]/30 border border-[#D91515]/50 shadow-glow-red">
+          <Sparkles className="w-4 h-4 text-[#F3B334] animate-pulse" />
         </div>
         <div>
           <div className="flex items-center gap-1.5">
-            {/* ORIGINAL: text-[#F3B334] */}
-            <span className="text-[10px] font-mono tracking-wider font-bold uppercase text-[#34D399]">
+            <span className="text-[10px] font-mono tracking-wider font-bold uppercase text-[#F3B334]">
               {currentBadge}
             </span>
-            {/* ORIGINAL: bg-[#D91515] */}
-            <span className="inline-block w-1.5 h-1.5 rounded-full animate-ping bg-[#10B981]" />
+            <span className="inline-block w-1.5 h-1.5 rounded-full animate-ping bg-[#D91515]" />
           </div>
           <p className="text-xs text-gray-200 font-semibold group-hover:text-white transition-colors">
             {currentTitle}
@@ -166,8 +162,8 @@ export default function EventCountdown() {
         </div>
 
         {/* Action Icon */}
-        <div className="hidden xs:flex items-center justify-center pl-1 text-gray-400 transition-all group-hover:text-[#34D399] group-hover:translate-x-0.5">
-          <Camera className="w-4 h-4" />
+        <div className="hidden xs:flex items-center justify-center pl-1 text-gray-400 transition-all group-hover:text-[#F3B334] group-hover:translate-x-0.5">
+          <PartyPopper className="w-4 h-4" />
         </div>
       </div>
       </a>

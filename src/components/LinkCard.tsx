@@ -106,10 +106,10 @@ export default function LinkCard({ link, index }: LinkCardProps) {
             : 'hover:scale-[1.015] sm:hover:scale-[1.02] active:scale-[0.98]'
         }`}
       >
-        {/* Animated Gradient Border with Pulsing Dooms Day Glow (ORIGINAL: from-[#D91515] via-[#F3B334] to-[#D91515]) */}
+        {/* Animated Gradient Border with Pulsing Holiday Crimson & Gold Glow */}
         <SnowDrift variant={index % 2 === 0 ? 'left' : 'right'} />
         <div
-          className={`absolute -inset-0.5 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#059669] via-[#34D399] to-[#059669] transition duration-500 ${
+          className={`absolute -inset-0.5 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#D91515] via-[#F3B334] to-[#D91515] transition duration-500 ${
             isExpanding
               ? 'opacity-100 blur-md animate-pulse'
               : 'opacity-80 blur-[3px] group-hover:opacity-100 group-hover:blur-md animate-pulse-slow'
